@@ -2,6 +2,7 @@
 
 require 'nokogiri'
 require 'pry'
+require 'uri'
 require 'open-uri'
 require 'csv'
 
@@ -11,9 +12,15 @@ hashes = []
 
 arks.each do |ark|
   ark.strip!
+
+  dspace_token = "blah"
+  headers = { "rest-dspace-token" => dspace_token }
+
   dataspace_url = "https://dataspace.princeton.edu/rest/handle/#{ark}?expand=metadata"
+
+  doc = URI.open(dataspace_url, headers)
   # this will work if we can bypass bots
-  #doc = Nokogiri::HTML(URI.open(dataspace_url)) 
+  #doc = Nokogiri::HTML(URI.open(dataspace_url, headers)) 
   filename = "#{ark}.xml"
   hash_vals = Hash.new {|h, k| h[k] = ''}
 
